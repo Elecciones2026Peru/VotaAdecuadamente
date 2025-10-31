@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Por Estos NO — Elecciones Perú 2026</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg-anim">
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Por Estos <span class="accent">NO</span></h1>
+      <small>Elecciones Perú 2026 — Voto Consciente</small>
+    </div>
+    <nav>
+      <button data-tab="about" class="tab-btn active">Sobre</button>
+      <button data-tab="lista" class="tab-btn">Por Quién NO</button>
+      <button data-tab="voto" class="tab-btn">Voto Consciente</button>
+      <button data-tab="mesa" class="tab-btn">Guía Miembro de Mesa</button>
+      <button data-tab="recursos" class="tab-btn">Recursos</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="about" class="tab active">
+      <div class="card hero">
+        <div class="hero-text hero-centered">
+          <h2>Por quién NO votar 2026 — Lista de Partidos</h2>
+          <div class="table-wrap">
+            <table class="party-table">
+              <thead>
+                <tr>
+                  <th>Partido</th>
+                  <th>Líder / Figura</th>
+                  <th>Historial y denuncias</th>
+                  <th>Cuestionamientos éticos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Perú Libre</td><td>Vladimir Cerrón</td><td>Sentenciado por corrupción (colusión) en 2019; procesos judiciales adicionales.</td><td>Mantener líder con condena; discursos autoritarios.</td></tr>
+                <tr><td>Fuerza Popular</td><td>Keiko Fujimori</td><td>Acusaciones por lavado de activos (caso Odebrecht); prisión preventiva en ocasiones.</td><td>Interferencia en la justicia y legado autoritario.</td></tr>
+                <tr><td>Alianza Para el Progreso (APP)</td><td>César Acuña</td><td>Investigado por plagio académico y presuntas irregularidades administrativas.</td><td>Uso de herramientas educativas con fines políticos; falta de transparencia.</td></tr>
+                <tr><td>Acción Popular</td><td>Varios congresistas</td><td>Vínculos con presuntas redes de favores y actos cuestionables en el Congreso.</td><td>Pérdida de línea ética histórica y pactos de conveniencia.</td></tr>
+                <tr><td>Somos Perú</td><td>Patricia Li / aliados</td><td>Congresistas con investigaciones por enriquecimiento; alianzas cambiantes.</td><td>Prioriza conveniencias electorales sobre principios.</td></tr>
+                <tr><td>Podemos Perú</td><td>José Luna Gálvez</td><td>Investigado por lavado de activos y financiamientos irregulares.</td><td>Uso de instituciones educativas como base política.</td></tr>
+                <tr><td>Partido Aprista (APRA)</td><td>Alan García (†) / Delegados</td><td>Historia de investigaciones por sobornos; casos Odebrecht relacionados.</td><td>Larga historia de prácticas clientelistas y corrupción.</td></tr>
+                <tr><td>Partido Morado</td><td>Julio Guzmán / Francisco Sagasti</td><td>Críticas por renuncias internas y escándalos personales en ocasiones.</td><td>Cuestionamientos por coherencia interna y liderazgo.</td></tr>
+                <tr><td>Frente Amplio / JxP</td><td>Verónika Mendoza / otros</td><td>Pocas denuncias penales graves; críticas por alianzas y gestión.</td><td>Incoherencias entre discurso y práctica política.</td></tr>
+                <tr><td>PPC</td><td>Lourdes Flores / dirigentes</td><td>Menciones en casos de financiamiento; sin condenas penales recientes destacadas.</td><td>Pérdida de coherencia ideológica y pactos.</td></tr>
+                <tr><td>Renovación Popular</td><td>Rafael López Aliaga</td><td>Denuncias por deudas fiscales y declaraciones discriminatorias.</td><td>Discurso intolerante y poca vocación democrática.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn" id="download-data">Descargar resumen (TXT)</a>
+            <a class="btn ghost" href="https://x.com/PorEstosNo2026" target="_blank">Más información</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lista" class="tab">
+      <div class="grid">
+        <article class="card item">
+          <h3>Cómo leer los reportes</h3>
+          <p>Cada tarjeta agrupa denuncias, investigaciones públicas y comportamientos éticos. Lee las fuentes y las fechas. Mantén la memoria histórica.</p>
+        </article>
+
+        <article class="card item" id="search-card">
+          <h3>Buscar partido o figura</h3>
+          <input id="search" placeholder="Escribe nombre del partido o figura..." />
+          <div id="results"></div>
+        </article>
+
+        <article class="card item">
+          <h3>Ficha ejemplo</h3>
+          <p><strong>Partido:</strong> Nombre Ejemplo</p>
+          <p><strong>Motivo:</strong> Denuncias por corrupción, pérdida de confianza.</p>
+          <p><strong>Estado:</strong> Investigación en curso / Sentencia</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="voto" class="tab">
+      <div class="card">
+        <h2>Cómo votar conscientemente</h2>
+        <ol>
+          <li>Investiga antecedentes: historial, sentencias, investigaciones y comportamientos éticos.</li>
+          <li>Verifica fuentes: busca noticias en medios confiables y documentos oficiales.</li>
+          <li>Contrasta propuestas con hechos: las promesas deben poderse verificar.</li>
+          <li>Evita la desinformación: revisa fechas y contexto antes de compartir.</li>
+          <li>Habla con tu comunidad: debate ideas, no ataques personales.</li>
+        </ol>
+        <p class="muted">Recuerda: votar informado no es votar en contra de alguien por odio, es proteger el futuro del país.</p>
+      </div>
+    </section>
+
+    <section id="mesa" class="tab">
+      <div class="card">
+        <h2>Guía para Miembros de Mesa — Elecciones 2026 (Perú)</h2>
+        <ul>
+          <li><strong>Previo a la jornada:</strong> Revisa tus funciones y materiales. Llegar con tiempo.</li>
+          <li><strong>Durante la jornada:</strong> Mantén el orden, verifica identidad con DNI, orienta a votantes y sigue protocolos.</li>
+          <li><strong>Seguridad y transparencia:</strong> Registra incidencias, evita discusiones y solicita apoyo de la ONPE o Policía si hay irregularidades.</li>
+          <li><strong>Conteo y actas:</strong> Sigue el procedimiento oficial, firma actas con testigos y guarda copias.</li>
+          <li><strong>Después:</strong> Entrega documentación al lugar indicado y permanece localizable si se requiere información adicional.</li>
+        </ul>
+        <p class="muted">Esta guía es un resumen. Consulta la normativa oficial de la ONPE para procedimientos detallados y actualizados.</p>
+      </div>
+    </section>
+
+    <section id="recursos" class="tab">
+      <div class="card">
+        <h2>Recursos y enlaces</h2>
+        <ul>
+          <li><a href="https://x.com/PorEstosNo2026" target="_blank">Cuenta oficial — X/Twitter</a></li>
+          <li>ONPE — Procedimientos electorales (consulta oficial)</li>
+          <li>Medios y archivos periodísticos (investiga fechas y contexto)</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p>#PorEstosNO #PorEstosNo2026</p>
+      <p><a href="https://x.com/PorEstosNo2026" target="_blank">https://x.com/PorEstosNo2026</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
